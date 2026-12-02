@@ -13,7 +13,7 @@ export const profile = {
   phone: '',
   location: 'Available for remote work',
   availability: 'Open to new projects',
-  avatar: '',
+  avatar: 'https://res.cloudinary.com/dqijylcn3/image/upload/v1784759634/contentai_profiles/gjirumgybvxuet0uekzw.jpg',
   resumeUrl: '',
   github: '',
   linkedin: '',

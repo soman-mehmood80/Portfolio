@@ -2,6 +2,8 @@
 
 A full-stack portfolio for a website & mobile app developer, styled after a clean editorial UI/UX portfolio reference. Built on the **MERN** stack with **Flutter/Dart** and **Generative AI** skills, an admin dashboard, MongoDB storage and Cloudinary image uploads.
 
+**Live:** <https://soman-portfolio-five.vercel.app> · **Admin:** <https://soman-portfolio-five.vercel.app/admin/login>
+
 ## What's included
 
 **Public site**
@@ -68,7 +70,7 @@ Defaults if `.env` is missing: `admin@soman.dev` / `change-this-password` — **
 
 ## Deploy to Vercel
 
-The repo is ready for Vercel: `vercel.json` builds the React app to `client/dist`, and `api/[...path].js` serves the Express API as a serverless function.
+The repo is ready for Vercel: `vercel.json` builds the React app to `client/dist`, and `api/[...path].js` serves the Express API as a serverless function. The `/api/:path*` rewrite is required because plain Vercel Functions match catch-all files only one path segment deep; it forwards nested routes such as `/api/auth/login` and `/api/projects/:id` to the handler.
 
 ### 1. Use a cloud database (required)
 
@@ -157,9 +159,11 @@ Every `git push` to `main` redeploys automatically. The portfolio is served at `
 | POST | `/api/messages` | public | Send a contact message |
 | POST | `/api/auth/login` | public | Get JWT token |
 | PUT | `/api/profile` | admin | Update profile |
-| POST/PUT/DELETE | `/api/projects` | admin | Manage projects |
-| POST/PUT/DELETE | `/api/skills` | admin | Manage skills |
-| GET/DELETE | `/api/messages` | admin | Manage messages |
+| POST | `/api/projects` | admin | Create a project |
+| PUT/DELETE | `/api/projects/:id` | admin | Update / delete a project |
+| POST | `/api/skills` | admin | Create a skill |
+| PUT/DELETE | `/api/skills/:id` | admin | Update / delete a skill |
+| GET/DELETE | `/api/messages` | admin | Read / delete messages |
 | POST | `/api/upload` | admin | Upload image to Cloudinary |
 
 ## Customising
