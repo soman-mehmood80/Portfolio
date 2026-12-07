@@ -144,6 +144,25 @@ export default function AdminDashboard() {
     }
   };
 
+  const uploadAvatar = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setUploading(true);
+    setError('');
+    try {
+      const body = new FormData();
+      body.append('image', file);
+      const { data } = await api.post('/upload', body);
+      setProfileForm((current) => ({ ...current, avatar: data.url }));
+      notify('Avatar uploaded to Cloudinary. Save changes to apply.');
+    } catch (err) {
+      setError(messageOf(err));
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const saveProfile = async (event) => {
     event.preventDefault();
     setBusy(true);
@@ -279,6 +298,13 @@ export default function AdminDashboard() {
                     <label>Projects stat<input type="number" value={profileForm.stats?.projects || 0} onChange={(e) => setProfileForm({ ...profileForm, stats: { ...profileForm.stats, projects: Number(e.target.value) } })} /></label>
                     <label>Technologies stat<input type="number" value={profileForm.stats?.technologies || 0} onChange={(e) => setProfileForm({ ...profileForm, stats: { ...profileForm.stats, technologies: Number(e.target.value) } })} /></label>
                   </div>
+
+                  <div className="upload-zone">
+                    <CloudUpload size={22} />
+                    <div><b>{uploading ? 'Uploading…' : 'Add profile avatar'}</b><span>Upload a photo to Cloudinary, then save your changes. Max 8MB.</span></div>
+                    <input type="file" accept="image/*" onChange={uploadAvatar} />
+                  </div>
+                  {profileForm.avatar && <div className="image-preview"><img src={profileForm.avatar} alt="Avatar preview" /><span>{profileForm.avatar}</span></div>}
                 </form>
               )}
 

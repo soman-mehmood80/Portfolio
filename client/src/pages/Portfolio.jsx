@@ -13,7 +13,6 @@ import {
   Send,
   Smartphone,
   Sparkles,
-  Terminal,
   Twitter,
   X,
 } from 'lucide-react';
@@ -217,7 +216,6 @@ export default function Portfolio() {
                 {socials.map(({ url, Icon, label }) => (
                   <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label}><Icon size={18} /></a>
                 ))}
-                <a href="/admin/login" className="admin-link"><Terminal size={15} /> Admin</a>
               </div>
             </motion.div>
 
